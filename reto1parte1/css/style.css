@@ -133,7 +133,7 @@
         .container_person {
             display: flex;
             flex-wrap: wrap;
-            gap: 20px;
+            gap: 50px;
             justify-content: center;
         }
 
@@ -141,8 +141,16 @@
            background-color : var(--white);
            border-radius: 10px;
            overflow: hidden;
-           width: 300px;
+           width: 250px;
            border-bottom: 8px solid var(--main-color);
+
+           transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: scale(1.20) rotate(5deg);
+            box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.2);
+            border-bottom: 8px solid var(--accent-color);
         }
 
         .card img {
