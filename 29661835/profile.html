@@ -47,6 +47,9 @@
             text-decoration: none;
 
         }
+        .profile-name{
+            color: var(--main-color);
+        }
     </style>
 </head>
 <body>
@@ -54,21 +57,21 @@
 
     <div class="padre"> 
     
-    <section>
         <div class="profile-image-person">
         <img src="/29661835/29661835.png" alt="Luis Hernández">
         </div>
-    </section>
 
-    
     <div class="profile-info">
-        <h1>Luis Hernández</h1>
+        <h1 class="profile-name">Luis Hernández</h1>
+
+        <section>
         <p>
             Soy un estudiante de Computación en la Universidad Central de Venezuela (UCV), actualmete estoy cursando el 6/7mo semestre. 
             Me apaciona la programación y el desarrollo de aplicaciones,
             actualmente estoy interesado en la parte grafica, saber el funcionamiento y la implementación de algoritmos de gráficos, 
             asi como tambien el desarrollo de videojuegos
         </p>
+        </section>
         
         <table>
             <tr>
@@ -93,11 +96,13 @@
             </tr>
         </table>
 
+
+        <section>
         <p>
             Si necesitan comunicarse conmigo, pueden hacerlo a traves de mi correo electronico:
             <a onclick="this.classList.add('clicado')" class="email" href="mailto:emilio2003luis@gmail.com">emilio2003luis@gmail.com</a>
         </p>
-
+        </section>
     </div>
     </div>
     <footer></footer>
