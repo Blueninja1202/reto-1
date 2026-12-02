@@ -11,6 +11,12 @@
 
             flex-grow: 1;
         }
+
+        .title{
+            padding: 20px 0px 0px 40px;
+            font-family: Arial, sans-serif;
+            font-size: 30px;
+        }
         body{
             background-color: var(--grey-100);
             margin: 0;
