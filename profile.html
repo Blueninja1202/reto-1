@@ -3,35 +3,30 @@
 <head>
     <meta charset="UTF-8"> 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>
-        Luis Hernández
-    </title>
+    <title>ATI[UCV]Log</title>
+    <link rel="icon" sizes="32x32" href="./reto1parte1/icon/cropped-logonuevo-32x32.png" type="image/png"> 
+    <link href="./reto1parte1/css/style.css" rel="stylesheet" type="text/css" media="screen"> 
     <script src="./conf/configES.json" defer></script>
-    <script src="./data/index.json" defer></script>
-    <script src="./js/index.js" defer></script>
-    <link rel="icon" sizes="32x32" href="../reto1parte1/icon/cropped-logonuevo-32x32.png" type="image/png"> 
-    <link href = "../reto1parte1/css/style.css" rel="stylesheet" text="text/css" media="screen"> 
-    <style>
-
-    </style>
+    <script src="./js/profile.js" defer></script>
 </head>
 <body>
     <header class="header">
         <nav class="nav-principal">
             <div class="header-title">
-                <a class="header-link" href="../index.html">
-                <h1>ATI <span class="ucv">[UCV]</span>Log 2026-2</h1>
+                <a class="header-link" href="./index.html">
+                    <h1 id="site"></h1>
                 </a>
-            
             </div>
 
-            <form class="search" action="">
-                <input type="text" placeholder="Buscar">
-                <button type="submit" class="button-search">Buscar</button>
+            <form id="search-form" class="search" action="">
+                <input type="text" id="input-search" placeholder="">
+                <button id="btn-search" type="submit" class="button-search"></button>
             </form>
 
             <div class="header-logo">
-                <img class="home" src="../reto1parte1/icon/userIcon.svg" alt="Logo">
+                <a href="./profile.html?ci=29661835">
+                    <img class="home" src="./reto1parte1/icon/userIcon.svg" alt="Logo">
+                </a>
             </div>
 
             <div class="menu-dispositivos-moviles">
@@ -41,55 +36,54 @@
     </header>
 
     <div class="padre"> 
-    
         <picture class="profile-image-person">
-            <source media="(min-width: 769px)" srcset="./29661835big.png">
-            <img class="image_lh" src="./29661835small.png" alt="Luis Hernández">
+            <source id="profile-img-big" media="(min-width: 769px)" srcset="./29661835/29661835Big.png">
+            <img id="profile-img-small" class="image_lh" src="./29661835/29661835Small.png" alt="">
         </picture>
 
         <div class="profile-info">
-            <h1 class="profile-name"></h1>
+            <h1 id="profile-name" class="profile-name"></h1>
 
             <section>
-
+                <p id="profile-description"></p>
             </section>
             
             <table>
                 <tr>
-                    <th></th>
-                    <td></td>
+                    <th id="label-color"></th>
+                    <td id="val-color"></td>
                 </tr>
                 <tr>
-                    <th></th>
-                    <td></td>
+                    <th id="label-book"></th>
+                    <td id="val-book"></td>
                 </tr>
                 <tr>
-                    <th></th>
-                    <td></td>
+                    <th id="label-music"></th>
+                    <td id="val-music"></td>
                 </tr>
                 <tr>
-                    <th></th>
-                    <td></td>
+                    <th id="label-video-game"></th>
+                    <td id="val-video-game"></td>
                 </tr>
                 <tr>
-                    <th></th>
-                    <td></td>
+                    <th id="label-language"></th>
+                    <td id="val-language"></td>
                 </tr>
             </table>
 
             <section>
-            <p>
-                <a onclick="this.classList.add('clicado')" class="email" href="mailto:emilio2003luis@gmail.com"></a>
-            </p>
+                <p>
+                    <span id="label-email"></span>
+                    <a id="val-email" onclick="this.classList.add('clicado')" class="email" href=""></a>
+                </p>
             </section>
         </div>
     </div>
     
     <footer>
         <div class="footer-content">
-            <p></p>
+            <p id="copyRight"></p>
         </div>
     </footer>
-
 </body>
 </html>

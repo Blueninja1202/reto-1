@@ -1,11 +1,8 @@
 const profile = {	
 	"name":"Luis Hernández",
-	"description":"Soy un estudiante de Computación en la Universidad Central de Venezuela (UCV), actualmete estoy cursando el 6/7mo semestre. 
-                Me apaciona la programación y el desarrollo de aplicaciones,
-                actualmente estoy interesado en la parte grafica, saber el funcionamiento y la implementación de algoritmos de gráficos, 
-                asi como tambien el desarrollo de videojuegos",
+	"description":"Soy un estudiante de Computación en la Universidad Central de Venezuela (UCV), actualmete estoy cursando el 6/7mo semestre. Me apaciona la programación y el desarrollo de aplicaciones, actualmente estoy interesado en la parte grafica, saber el funcionamiento y la implementación de algoritmos de gráficos, asi como tambien el desarrollo de videojuegos",
 	"color": "Morado",
-	"book": ["Los 100"],
+	"book": ["Harry Potter y la piedra filosofal - J.K. Rowling"],
 	"music": ["Clásica"],
 	"video_game": ["Hollow Knight", "The Binding of Isaac", "Celeste", "Hades"],
 	"language":["C/C++", "Java", "Python"],
