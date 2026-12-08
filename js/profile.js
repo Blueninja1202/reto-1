@@ -5,6 +5,7 @@ const lang = (params.get("lang") || "ES").toUpperCase();
 document.addEventListener("DOMContentLoaded", () => {
     cargarIdioma(lang, () => {
         cargarConfiguracion();
+        inicializarBuscadorPerfil()
         actualizarEnlacesHeader();
         cargarScriptPerfil();
     });
@@ -76,4 +77,15 @@ function mostrarPerfil() {
 
     const enlaceEmail = `<a onclick="this.classList.add('clicado')" class="email" href="mailto:${profile.email}">${profile.email}</a>`;
     document.getElementById("label-email").innerHTML = config.email.replace("[email]", enlaceEmail);
+}
+
+function inicializarBuscadorPerfil() {
+    const form = document.getElementById("search-form");
+    const input = document.getElementById("input-search");
+
+    form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const query = encodeURIComponent(input.value.trim());
+        window.location.href = `./index.html?lang=${lang}&search=${query}`;
+    });
 }

@@ -1,11 +1,19 @@
 const params = new URLSearchParams(window.location.search);
 const lang = (params.get("lang") || "ES").toUpperCase();
+const searchQuery = params.get("search") || "";
 
 document.addEventListener("DOMContentLoaded", () => {
     cargarIdioma(lang, () => {
         cargarConfiguracion();
-        cargarPerfiles(profiles);
         actualizarEnlacesHeader();
+        inicializarBuscador();
+
+        if (searchQuery) {
+            document.getElementById("input-search").value = searchQuery;
+            filtrarPerfiles(searchQuery);
+        } else {
+            cargarPerfiles(profiles);
+        }
     });
 });
 
@@ -13,7 +21,6 @@ function cargarIdioma(idioma, callback) {
     const script = document.createElement("script");
     script.src = `./conf/config${idioma}.json`;
     script.onload = callback;
-    // Si alguien escribe un idioma que no existe en la URL, carga ES por defecto
     script.onerror = () => {
         if (idioma !== "ES") cargarIdioma("ES", callback);
     };
@@ -34,6 +41,37 @@ function cargarConfiguracion() {
     document.getElementById("copyRight").textContent = config.copyRight;
 }
 
+function inicializarBuscador() {
+    const form = document.getElementById("search-form");
+    const input = document.getElementById("input-search");
+
+    // Filtra en vivo mientras el usuario escribe
+    input.addEventListener("input", (e) => {
+        filtrarPerfiles(e.target.value);
+    });
+
+    // Evita que el botón "Buscar" o Enter recarguen la página
+    form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        filtrarPerfiles(input.value);
+    });
+}
+
+function filtrarPerfiles(texto) {
+    const query = texto.trim();
+    const filtrados = profiles.filter((perfil) =>
+        perfil.name.toLowerCase().includes(query.toLowerCase())
+    );
+
+    if (filtrados.length === 0) {
+        const contenedor = document.getElementById("container_person");
+        const mensaje = config.no_results.replace("[query]", query);
+        contenedor.innerHTML = `<p class="no-results">${mensaje}</p>`;
+    } else {
+        cargarPerfiles(filtrados);
+    }
+}
+
 function cargarPerfiles(lista) {
     const contenedor = document.getElementById("container_person");
     contenedor.innerHTML = "";
@@ -52,7 +90,6 @@ function cargarPerfiles(lista) {
             </div>
         `;
 
-        // Conserva el idioma al ir al perfil
         card.addEventListener("click", () => {
             window.location.href = `./profile.html?ci=${perfil.ci}&lang=${lang}`;
         });
