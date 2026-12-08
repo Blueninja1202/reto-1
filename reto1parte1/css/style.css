@@ -60,6 +60,11 @@
             background-color: var(--main-color);
         }
 
+        .header-link{
+            text-decoration: none;
+            color: inherit;
+        }
+
         .header-logo{
             display: flex;
             align-items: center;
