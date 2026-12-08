@@ -64,6 +64,11 @@
             background-color: var(--main-color);
         }
 
+        .header-link{
+            text-decoration: none;
+            color: inherit;
+        }
+
         .header-logo{
             display: flex;
             align-items: center;
@@ -193,7 +198,7 @@
         }
 
         .menu-dispositivos-moviles {
-            display: none; /* Oculto en PC */
+            display: none;
             color: var(--white);
             font-size: 35px;
             cursor: pointer;
