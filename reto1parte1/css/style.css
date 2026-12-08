@@ -208,6 +208,10 @@
             cursor: pointer;
         }
 
+        .profile-text {
+        display: none;
+        }
+
         @media (min-width: 1025px) and (max-width: 1200px) {
             .padre {
                 max-width: 900px;
@@ -297,5 +301,80 @@
             .profile-image-person, .profile-info {
                 width: 100%; 
                 box-sizing: border-box;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-principal.menu-abierto {
+                height: auto;
+                flex-wrap: wrap;
+                gap: 0;
+                padding-bottom: 15px;
+            }
+
+            .nav-principal.menu-abierto .header-title {
+                order: 1;
+            }
+
+            .nav-principal.menu-abierto .menu-dispositivos-moviles {
+                order: 2;
+            }
+
+            /* Buscador con líneas divisorias arriba y abajo */
+            .nav-principal.menu-abierto .search {
+                display: flex;
+                order: 3;
+                width: 100%;
+                margin-top: 15px;
+                padding: 15px 0;
+                border-top: 1px solid rgba(255, 255, 255, 0.5);
+                border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+            }
+
+            .nav-principal.menu-abierto .search input[type="text"] {
+                flex: 1;
+                width: auto;
+                border-radius: 20px 0 0 20px;
+            }
+
+            .nav-principal.menu-abierto .search .button-search {
+                border-radius: 0 20px 20px 0;
+            }
+
+            /* Contenedor de Mi Perfil alineado a la derecha */
+            .nav-principal.menu-abierto .header-logo {
+                display: flex;
+                justify-content: flex-end;
+                order: 4;
+                width: 100%;
+                height: auto;
+                margin: 15px 0 0 0;
+                background-color: transparent;
+                border-radius: 0;
+            }
+
+            .nav-principal.menu-abierto .header-logo a {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                text-decoration: none;
+            }
+
+            /* Ícono circular azul oscuro */
+            .nav-principal.menu-abierto .header-logo .home {
+                display: block;
+                width: 24px;
+                height: 24px;
+                padding: 10px;
+                background-color: var(--accent-color);
+                border-radius: 50%;
+            }
+
+            .nav-principal.menu-abierto .profile-text {
+                display: inline;
+                color: var(--white);
+                font-family: Arial, sans-serif;
+                font-size: 1.1rem;
+                font-weight: normal;
             }
         }

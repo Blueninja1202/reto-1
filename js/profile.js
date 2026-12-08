@@ -5,7 +5,8 @@ const lang = (params.get("lang") || "ES").toUpperCase();
 document.addEventListener("DOMContentLoaded", () => {
     cargarIdioma(lang, () => {
         cargarConfiguracion();
-        inicializarBuscadorPerfil()
+        inicializarMenuMovil();
+        inicializarBuscadorPerfil();
         actualizarEnlacesHeader();
         cargarScriptPerfil();
     });
@@ -27,6 +28,7 @@ function actualizarEnlacesHeader() {
 }
 
 function cargarConfiguracion() {
+    document.getElementById("profile-text").textContent = config.profile;
     document.getElementById("site").innerHTML =
         `${config.site[0]}<span class="ucv">${config.site[1]}</span>${config.site[2]}`;
     document.getElementById("input-search").placeholder = `${config.name}...`;
@@ -87,5 +89,14 @@ function inicializarBuscadorPerfil() {
         e.preventDefault();
         const query = encodeURIComponent(input.value.trim());
         window.location.href = `./index.html?lang=${lang}&search=${query}`;
+    });
+}
+
+function inicializarMenuMovil() {
+    const btnMenu = document.querySelector(".menu-dispositivos-moviles");
+    const nav = document.querySelector(".nav-principal");
+
+    btnMenu.addEventListener("click", () => {
+        nav.classList.toggle("menu-abierto");
     });
 }
