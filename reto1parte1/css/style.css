@@ -188,6 +188,10 @@
             text-align: left;
         }
 
+        footer {
+            margin-top: auto;
+        }
+
         .footer-content {
             background-color: var(--grey-100);
             color: var(--grey-400);

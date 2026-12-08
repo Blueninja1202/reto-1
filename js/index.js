@@ -1,7 +1,29 @@
+const params = new URLSearchParams(window.location.search);
+const lang = (params.get("lang") || "ES").toUpperCase();
+
 document.addEventListener("DOMContentLoaded", () => {
-    cargarConfiguracion();
-    cargarPerfiles(profiles);
+    cargarIdioma(lang, () => {
+        cargarConfiguracion();
+        cargarPerfiles(profiles);
+        actualizarEnlacesHeader();
+    });
 });
+
+function cargarIdioma(idioma, callback) {
+    const script = document.createElement("script");
+    script.src = `./conf/config${idioma}.json`;
+    script.onload = callback;
+    // Si alguien escribe un idioma que no existe en la URL, carga ES por defecto
+    script.onerror = () => {
+        if (idioma !== "ES") cargarIdioma("ES", callback);
+    };
+    document.head.appendChild(script);
+}
+
+function actualizarEnlacesHeader() {
+    document.querySelector(".header-link").href = `./index.html?lang=${lang}`;
+    document.querySelector(".header-logo a").href = `./profile.html?ci=29661835&lang=${lang}`;
+}
 
 function cargarConfiguracion() {
     document.getElementById("site").innerHTML = 
@@ -30,8 +52,9 @@ function cargarPerfiles(lista) {
             </div>
         `;
 
+        // Conserva el idioma al ir al perfil
         card.addEventListener("click", () => {
-            window.location.href = `./profile.html?ci=${perfil.ci}`;
+            window.location.href = `./profile.html?ci=${perfil.ci}&lang=${lang}`;
         });
 
         contenedor.appendChild(card);
