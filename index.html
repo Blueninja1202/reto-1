@@ -5,28 +5,28 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ATI[UCV]Log 2026-2</title>
     <link rel="icon" sizes="32x32" href="./reto1parte1/icon/cropped-logonuevo-32x32.png" type="image/png"> 
-    <link href = "./reto1parte1/css/style.css" rel="stylesheet" text="text/css" media="screen"> 
-    <style>
-    </style>
+    <link href="./reto1parte1/css/style.css" rel="stylesheet" type="text/css" media="screen"> 
+    <script src="./conf/configES.json" defer></script>
+    <script src="./data/index.json" defer></script>
+    <script src="./js/index.js" defer></script>
 </head>
 <body>
     <header class="header">
         <nav class="nav-principal">
-
             <div class="header-title">
                 <a class="header-link" href="./index.html">
-                <h1>ATI <span class="ucv">[UCV]</span>Log 2026-2</h1>
+                    <h1 id="site"></h1>
                 </a>
-            
             </div>
 
-            <form class="search" action="">
-                <input type="text" placeholder="Buscar">
-                <button type="submit" class="button-search">Buscar</button>
+            <form id="search-form" class="search" action="">
+                <input type="text" id="input-search" placeholder="">
+                <button id="btn-search" type="submit" class="button-search"></button>
             </form>
 
             <div class="header-logo">
-                <img class="home" src="./reto1parte1/icon/userIcon.svg" alt="Logo">
+                <a href="./profile.html?ci=29661835">
+                    <img class="home" src="./reto1parte1/icon/userIcon.svg" alt="Logo">
                 </a>
             </div>
 
@@ -36,16 +36,16 @@
         </nav>
     </header>
     
-    <h1 class="title">Semestre 2026-2</h1>
+    <h1 id="semester" class="title"></h1>
     
     <section class="section-principal">
-        <div class="container_person">
+        <div id="container_person" class="container_person">
             <div class="card">
                 <a target="_blank" rel="noopener noreferrer" href="./29661835/profile.html">
                 <img src="./29661835/29661835big.png" alt="Luis Hernández">
                 </a>
-                <div class="card-info">
-                    <p>Luis Hernández</p>
+                <div id="name" class="card-info">
+                    <p></p>
                 </div>
             </div>
         </div>
@@ -54,7 +54,7 @@
 
     <footer>
         <div class="footer-content">
-            <p>Copyright &copy; 2026 Escuela de computación - ATI. Todos los derechos reservados </p>
+            <p id="copyRight"></p>
         </div>
     </footer>
     
